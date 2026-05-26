@@ -1,0 +1,253 @@
+<div class="stigma-analysis-activity">
+    <div class="activity-card">
+        <div class="scenario-label">Media Reflection Scenario</div>
+
+        <div id="scenarioText" class="scenario-text"></div>
+
+        <label class="response-label" for="learnerResponse">
+            What message could this design choice send, and what intentional choices could be made instead?
+        </label>
+
+        <textarea
+                id="learnerResponse"
+                placeholder="Write your analysis here..."
+        ></textarea>
+
+        <div class="button-row">
+            <button onclick="checkResponse()">View Reflection Guide</button>
+            <button class="secondary-button" onclick="nextScenario()">Next</button>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box"></div>
+
+        <div id="progressText" class="progress-text">Scenario 1 / 3</div>
+    </div>
+</div>
+
+<style>
+    @font-face {
+        font-family: "ABeeZee";
+        src: url("ABeeZee-Regular.woff2") format("woff2");
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .stigma-analysis-activity {
+        font-family: "ABeeZee", Arial, sans-serif;
+        background: transparent;
+        color: #000000;
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 24px;
+        box-sizing: border-box;
+    }
+
+    .activity-card {
+        background-color: #ffffff;
+        border: 3px solid #8E75C7;
+        border-radius: 28px;
+        padding: 24px;
+        box-sizing: border-box;
+    }
+
+    .scenario-label {
+        font-size: 17px;
+        color: #8E75C7;
+        margin-bottom: 8px;
+    }
+
+    .scenario-text {
+        background-color: #C8B6E2;
+        border-radius: 24px;
+        padding: 22px;
+        font-size: 20px;
+        line-height: 1.55;
+        color: #000000;
+        margin-bottom: 20px;
+    }
+
+    .response-label {
+        display: block;
+        font-size: 18px;
+        color: #000000;
+        margin-bottom: 10px;
+        line-height: 1.45;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 140px;
+        box-sizing: border-box;
+        font-family: "ABeeZee", Arial, sans-serif;
+        font-size: 18px;
+        color: #000000;
+        background-color: #ffffff;
+        border: none;
+        border-radius: 20px;
+        padding: 16px;
+        resize: vertical;
+        outline: none;
+        box-shadow: 0 0 0 2px #C8B6E2;
+    }
+
+    textarea:focus {
+        box-shadow: 0 0 0 3px #8E75C7;
+    }
+
+    textarea::placeholder {
+        color: #777777;
+    }
+
+    .button-row {
+        display: flex;
+        gap: 14px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .button-row button {
+        font-family: "ABeeZee", Arial, sans-serif;
+        font-size: 18px;
+        color: #ffffff;
+        background-color: #8E75C7;
+        border: none;
+        border-radius: 999px;
+        padding: 13px 24px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .button-row button:hover {
+        background-color: #C8B6E2;
+        color: #000000;
+        transform: translateY(-2px);
+    }
+
+    .secondary-button {
+        background-color: #C8B6E2 !important;
+        color: #000000 !important;
+    }
+
+    .secondary-button:hover {
+        background-color: #8E75C7 !important;
+        color: #ffffff !important;
+    }
+
+    .feedback-box {
+        display: none;
+        margin-top: 18px;
+        background-color: #F8F5FF;
+        border: 2px solid #C8B6E2;
+        border-radius: 22px;
+        padding: 18px;
+        font-size: 17px;
+        line-height: 1.55;
+    }
+
+    .feedback-box strong {
+        color: #8E75C7;
+    }
+
+    .feedback-box ul {
+        margin: 10px 0 0 0;
+        padding-left: 22px;
+    }
+
+    .feedback-box li {
+        margin-bottom: 8px;
+    }
+
+    .progress-text {
+        margin-top: 18px;
+        font-size: 16px;
+        color: #000000;
+    }
+</style>
+
+<script>
+    const scenarios = [
+        {
+            text: "A cartoon villain is designed with messy, exaggerated curls while the kind and polished characters all have smooth, straight hair.",
+            feedback: `
+                <strong>Reflection guide:</strong>
+                <ul>
+                    <li>This can suggest that curly hair is linked to being wild, messy, or untrustworthy.</li>
+                    <li>It may reinforce the idea that straight hair is more polished or acceptable.</li>
+                    <li>A more intentional choice would be to show curly hair across different character types, including kind, confident, professional, and heroic characters.</li>
+                    <li>Curly hair can still be expressive without being used as a shortcut for “bad” or “unkempt.”</li>
+                </ul>
+            `
+        },
+        {
+            text: "In a makeover scene, a character with frizzy curls is treated as unattractive until their hair is straightened. Afterward, everyone suddenly sees them as beautiful and confident.",
+            feedback: `
+                <strong>Reflection guide:</strong>
+                <ul>
+                    <li>This can send the message that curly hair must be changed before someone is accepted or seen as beautiful.</li>
+                    <li>It may connect confidence with straightening instead of self-acceptance.</li>
+                    <li>A more thoughtful version could show the character learning how to care for their curls instead of replacing them.</li>
+                    <li>The transformation could focus on confidence, choice, and healthy care rather than removing natural texture.</li>
+                </ul>
+            `
+        },
+        {
+            text: "A game or animation includes curly-haired characters, but their hair is always used for jokes, chaos, or embarrassment. None of the confident or respected characters have curls.",
+            feedback: `
+                <strong>Reflection guide:</strong>
+                <ul>
+                    <li>This can make curly hair seem like a flaw, joke, or sign of being less put together.</li>
+                    <li>Repeated patterns like this can shape how people feel about their own natural texture.</li>
+                    <li>A better design choice would be to include curly hair in a wider range of roles and personalities.</li>
+                    <li>Creators can show curls as stylish, professional, soft, bold, elegant, playful, or powerful without making them the punchline.</li>
+                </ul>
+            `
+        }
+    ];
+
+    let currentScenario = 0;
+
+    const scenarioText = document.getElementById("scenarioText");
+    const learnerResponse = document.getElementById("learnerResponse");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const progressText = document.getElementById("progressText");
+
+    function loadScenario() {
+        scenarioText.textContent = scenarios[currentScenario].text;
+        learnerResponse.value = "";
+        feedbackBox.style.display = "none";
+        feedbackBox.innerHTML = "";
+        progressText.textContent = `Scenario ${currentScenario + 1} / ${scenarios.length}`;
+    }
+
+    function checkResponse() {
+        const response = learnerResponse.value.trim();
+
+        if (!response) {
+            feedbackBox.style.display = "block";
+            feedbackBox.innerHTML = "Write your analysis before viewing the reflection guide.";
+            return;
+        }
+
+        feedbackBox.style.display = "block";
+        feedbackBox.innerHTML = scenarios[currentScenario].feedback;
+    }
+
+    function nextScenario() {
+        currentScenario++;
+
+        if (currentScenario >= scenarios.length) {
+            currentScenario = 0;
+        }
+
+        loadScenario();
+    }
+
+    loadScenario();
+</script>
